@@ -21,7 +21,7 @@ import java.util.NoSuchElementException;
  *
  * @param <E> the type of elements stored in the deque
  */
-public class DequeArray<E> implements Deque<E> {
+public class DequeCircularArray<E> implements Deque<E> {
 
     private static final int INITIAL_CAPACITY = 100;
 
@@ -30,7 +30,7 @@ public class DequeArray<E> implements Deque<E> {
     private int size;
 
     @SuppressWarnings("unchecked")
-    public DequeArray() {
+    public DequeCircularArray() {
         elements = (E[]) new Object[INITIAL_CAPACITY];
         front = 0;
         size = 0;

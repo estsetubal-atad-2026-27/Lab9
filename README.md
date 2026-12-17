@@ -58,10 +58,10 @@ No final deste laboratório deves ser capaz de:
 | `List.java` | contrato; cópia da biblioteca da UC; não alterar |
 | `Deque.java` | contrato; especificação do bloco; não alterar |
 | `ListArray.java` | esqueleto: representação, construtor, `toString`, `ensureCapacity` e `shrink` dados |
-| `DequeArray.java` | esqueleto: representação, construtor, `toString`, `ensureCapacity` e `shrink` dados |
+| `DequeCircularArray.java` | esqueleto: representação, construtor, `toString`, `ensureCapacity` e `shrink` dados |
 | `ProgramaDeque.java` | programa de demonstração completo; não alterar |
 | `ListContractTest.java`, `ListArrayTest.java` | testes de contrato da `List`; não alterar |
-| `DequeContractTest.java`, `DequeArrayTest.java` | testes de contrato do `Deque`; não alterar |
+| `DequeContractTest.java`, `DequeCircularArrayTest.java` | testes de contrato do `Deque`; não alterar |
 
 ```text
 atad-lab9/
@@ -71,18 +71,18 @@ atad-lab9/
     │   ├── List.java
     │   ├── Deque.java
     │   ├── ListArray.java
-    │   ├── DequeArray.java
+    │   ├── DequeCircularArray.java
     │   └── ProgramaDeque.java
     └── test/java/pt/estsetubal/atad/lab9/
         ├── ListContractTest.java
         ├── ListArrayTest.java
         ├── DequeContractTest.java
-        └── DequeArrayTest.java
+        └── DequeCircularArrayTest.java
 ```
 
-`ensureCapacity` e `shrink` já estão implementados nas duas classes: a política de redimensionamento não é o exercício, mas **és tu que os chamas**, no momento certo. Repara que a versão do `DequeArray` é **diferente** da da `ListArray`: copia os elementos na ordem lógica e repõe `front = 0` (*unwrap*).
+`ensureCapacity` e `shrink` já estão implementados nas duas classes: a política de redimensionamento não é o exercício, mas **és tu que os chamas**, no momento certo. Repara que a versão do `DequeCircularArray` é **diferente** da da `ListArray`: copia os elementos na ordem lógica e repõe `front = 0` (*unwrap*).
 
-O `toString()` está implementado nas duas classes: repara que o do `DequeArray` usa `(front + i) % elements.length`, ou seja, a ordem **lógica** e não a ordem física.
+O `toString()` está implementado nas duas classes: repara que o do `DequeCircularArray` usa `(front + i) % elements.length`, ou seja, a ordem **lógica** e não a ordem física.
 
 ---
 
@@ -92,7 +92,7 @@ O `toString()` está implementado nas duas classes: repara que o do `DequeArray`
 | :---: | --- | :---: |
 | 1 | Abrir o projeto, correr os testes e ler os contratos | 5 min |
 | 2 | `ListArray`: operações, validações e custos | 30 min |
-| 3 | `DequeArray`: índices, operações, crescimento com *unwrap* | 45 min |
+| 3 | `DequeCircularArray`: índices, operações, crescimento com *unwrap* | 45 min |
 | 4 | `ProgramaDeque` — demonstração | 10 min |
 | 5 | Fecho, revisão de `notas.md` e checklist | 15 min |
 
@@ -107,7 +107,7 @@ O `toString()` está implementado nas duas classes: repara que o do `DequeArray`
 5. Corre os testes (`mvn test`, ou cada classe de teste pelo ícone ▶ ao lado do nome, na margem do editor).
 
 > [!NOTE]
-> **Estado inicial:** os testes falham com `UnsupportedOperationException` — é o esperado, os métodos estão por implementar. Começa pela `ListArray`; a `DequeArray` fica para a Parte 3. O `ProgramaDeque` também falha (logo na primeira chamada) até a `DequeArray` estar implementada: corre-o na Parte 4.
+> **Estado inicial:** os testes falham com `UnsupportedOperationException` — é o esperado, os métodos estão por implementar. Começa pela `ListArray`; a `DequeCircularArray` fica para a Parte 3. O `ProgramaDeque` também falha (logo na primeira chamada) até a `DequeCircularArray` estar implementada: corre-o na Parte 4.
 
 ---
 
@@ -156,7 +156,7 @@ Escreve as respostas em `notas.md` à medida que avanças. Completa e justifica:
 
 ---
 
-## 6. Parte 3 — `DequeArray` (45 min)
+## 6. Parte 3 — `DequeCircularArray` (45 min)
 
 O `Deque` tem duas extremidades: frente (*front*) e cauda (*rear*). As operações `addFirst`/`addLast` inserem; `removeFirst`/`removeLast` removem; `peekFirst`/`peekLast` só consultam.
 
@@ -205,7 +205,7 @@ Os testes verificam a ordem lógica: por exemplo, `addLast(2)`, `addFirst(1)`, `
 **h)** Quanto é que o `Deque` melhora uma fila (`addLast` + `removeFirst`) face à array list?
 
 > [!NOTE]
-> **Checkpoint:** no fim da parte, corre `DequeArrayTest` no IntelliJ (ou `mvn test -Dtest=DequeArrayTest`) — verde (20 testes), incluindo os testes com 10 000 elementos, o que dá a volta ao array e o que força crescimento com `front > 0`.
+> **Checkpoint:** no fim da parte, corre `DequeCircularArrayTest` no IntelliJ (ou `mvn test -Dtest=DequeCircularArrayTest`) — verde (20 testes), incluindo os testes com 10 000 elementos, o que dá a volta ao array e o que força crescimento com `front > 0`.
 
 ---
 
@@ -215,7 +215,7 @@ O `ProgramaDeque.java` já está completo e usa apenas o contrato `Deque`. Abre 
 
 A **saída esperada está no comentário no topo do ficheiro**; compara-a com a que apareceu. Não alteres o programa — podes sempre experimentar depois.
 
-O bloco final usa a capacidade inicial da `DequeArray` (100), que é um detalhe de implementação explicado em comentário no programa: num cliente real não se depende disso.
+O bloco final usa a capacidade inicial da `DequeCircularArray` (100), que é um detalhe de implementação explicado em comentário no programa: num cliente real não se depende disso.
 
 Para `notas.md`:
 
@@ -236,7 +236,7 @@ Para `notas.md`:
 
 ### Checklist
 
-- [ ] `ListArrayTest` e `DequeArrayTest` verdes;
+- [ ] `ListArrayTest` e `DequeCircularArrayTest` verdes;
 - [ ] sei dizer quantos elementos cada operação da `List` desloca, em função de `i` e de `size`;
 - [ ] sei explicar porque é que `add(0, e)` é O(n) e `add(e)` é O(1) amortizado;
 - [ ] sei enunciar o invariante da array list e o do array circular;
